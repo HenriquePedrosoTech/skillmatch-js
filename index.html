@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillMatch — Compatibilidade entre Perfil e Vagas</title>
+    <meta
+      name="description"
+      content="Compare suas habilidades com vagas de tecnologia, veja seu percentual de compatibilidade e descubra o que estudar primeiro com o SkillMatch."
+    />
+    <link rel="stylesheet" href="./assets/styles/index.style.css" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <div class="container cabecalho-conteudo">
+        <div class="marca">
+          <img
+            src="./assets/img/logo.svg"
+            alt="Logo do SkillMatch"
+            width="44"
+            height="44"
+            class="logo"
+          />
+          <div>
+            <h1>SkillMatch</h1>
+            <p class="subtitulo">Analisador de compatibilidade de vagas</p>
+          </div>
+        </div>
+
+        <nav class="navegacao" aria-label="Navegação principal">
+          <a href="#secao-perfil">Perfil</a>
+          <a href="#secao-destaque">Melhor vaga</a>
+          <a href="#secao-vagas">Vagas</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container conteudo-principal">
+      <section
+        id="secao-perfil"
+        class="bloco"
+        aria-labelledby="titulo-perfil"
+      >
+        <h2 id="titulo-perfil">Seu perfil de candidato</h2>
+        <p class="descricao-secao">
+          Preencha seus dados abaixo para calcular a compatibilidade com as
+          vagas disponíveis.
+        </p>
+
+        <form id="form-perfil" class="formulario" novalidate>
+          <div class="grupo-campos">
+            <div class="campo">
+              <label for="nome">Nome completo</label>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                placeholder="Ex.: Henrique Pedroso"
+                required
+              />
+            </div>
+
+            <div class="campo">
+              <label for="area-interesse">Área de interesse</label>
+              <input
+                type="text"
+                id="area-interesse"
+                name="areaInteresse"
+                placeholder="Ex.: Desenvolvedor FullStack Jr"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="grupo-campos">
+            <div class="campo campo-curto">
+              <label for="experiencia">Tempo de experiência (anos)</label>
+              <input
+                type="number"
+                id="experiencia"
+                name="experienciaAnos"
+                min="0"
+                max="50"
+                step="1"
+                placeholder="Ex.: 1"
+                required
+              />
+            </div>
+
+            <div class="campo campo-largo">
+              <label for="habilidades">Habilidades (separadas por vírgula)</label>
+              <input
+                type="text"
+                id="habilidades"
+                name="habilidades"
+                placeholder="Ex.: HTML, CSS, JavaScript, Git, Tailwind"
+                required
+              />
+            </div>
+          </div>
+
+          <p
+            id="erro-formulario"
+            class="mensagem-erro oculto"
+            role="alert"
+            aria-live="assertive"
+          ></p>
+
+          <div class="acoes-formulario">
+            <button type="submit" class="btn btn-primario">
+              Analisar compatibilidade
+            </button>
+            <button type="button" id="btn-limpar" class="btn btn-secundario">
+              Limpar perfil
+            </button>
+          </div>
+        </form>
+
+        <div
+          id="resumo-perfil"
+          class="resumo-perfil oculto"
+          aria-live="polite"
+        ></div>
+      </section>
+
+      <section
+        id="secao-destaque"
+        class="bloco oculto"
+        aria-labelledby="titulo-destaque"
+      >
+        <div class="titulo-com-icone">
+          <img
+            src="./assets/img/icone-estrela.svg"
+            alt=""
+            width="24"
+            height="24"
+            class="icone-decorativo"
+          />
+          <h2 id="titulo-destaque">Melhor vaga e recomendação de estudo</h2>
+        </div>
+
+        <div id="container-destaque" class="container-destaque"></div>
+      </section>
+
+      <section id="secao-vagas" class="bloco" aria-labelledby="titulo-vagas">
+        <h2 id="titulo-vagas">Vagas disponíveis</h2>
+
+        <div
+          id="estado-vagas"
+          class="estado-vagas"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <div id="lista-vagas" class="lista-vagas"></div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container">
+        <p>
+          SkillMatch — Projeto Avaliativo Módulo 1 · Desenvolvido por Henrique
+          Pedroso
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="./assets/scripts/main.js"></script>
+  </body>
+</html>
