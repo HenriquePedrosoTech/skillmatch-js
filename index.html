@@ -8,9 +8,14 @@
       name="description"
       content="Compare suas habilidades com vagas de tecnologia, veja seu percentual de compatibilidade e descubra o que estudar primeiro com o SkillMatch."
     />
+    <link rel="icon" type="image/svg+xml" href="./assets/img/logo.svg" />
     <link rel="stylesheet" href="./assets/styles/index.style.css" />
   </head>
   <body>
+    <a href="#conteudo-principal" class="skip-link">
+      Pular para o conteúdo principal
+    </a>
+
     <header class="cabecalho">
       <div class="container cabecalho-conteudo">
         <div class="marca">
@@ -35,7 +40,7 @@
       </div>
     </header>
 
-    <main class="container conteudo-principal">
+    <main id="conteudo-principal" class="container conteudo-principal">
       <section
         id="secao-perfil"
         class="bloco"
@@ -94,8 +99,12 @@
                 id="habilidades"
                 name="habilidades"
                 placeholder="Ex.: HTML, CSS, JavaScript, Git, Tailwind"
+                aria-describedby="dica-habilidades"
                 required
               />
+              <small id="dica-habilidades" class="dica-campo">
+                Separe cada tecnologia com vírgula (ex.: HTML, CSS, JavaScript).
+              </small>
             </div>
           </div>
 

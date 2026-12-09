@@ -54,6 +54,23 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.4rem;
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+}
+
 .oculto {
   display: none;
 }
@@ -205,6 +222,11 @@ input:focus-visible {
 
 .campo input:hover {
   border-color: #94a3b8;
+}
+
+.dica-campo {
+  font-size: 0.82rem;
+  color: var(--cor-texto-suave);
 }
 
 .mensagem-erro {
