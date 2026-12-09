@@ -1,93 +1,104 @@
-# SkillMatch JS
+# SkillMatch
 
-Simulador de compatibilidade entre o perfil de um candidato e vagas de Front-End/Fullstack júnior, feito em JavaScript puro.
+Aplicação web (Single Page) em HTML, CSS e JavaScript puro para comparar o perfil de um candidato com vagas de tecnologia, calcular a compatibilidade, destacar a melhor oportunidade e sugerir prioridades de estudo.
 
 **Autor:** Henrique Pedroso
 
-## O que o sistema faz
+## Qual problema ele resolve
 
-O sistema compara as habilidades do candidato com os requisitos de 3 vagas fictícias. Para cada vaga, ele calcula o percentual de compatibilidade, classifica (Alta, Média ou Baixa), lista as habilidades que faltam, indica a vaga mais compatível e recomenda o que estudar.
+Quem está buscando a primeira vaga em tecnologia muitas vezes olha dezenas de anúncios sem saber em quais tem mais chance ou qual ferramenta estudar primeiro. O **SkillMatch** evolui o protótipo de console da Semana 06 para uma interface web real e responsiva: o candidato preenche o próprio perfil, o sistema salva os dados no navegador (`localStorage`), carrega as vagas via `fetch` de um arquivo JSON e mostra automaticamente:
 
-## Como executar (passo a passo)
+- O percentual de compatibilidade e a classificação (**Alta**, **Média** ou **Baixa**) de cada vaga;
+- Quais habilidades o candidato já possui e quais ainda faltam;
+- A **vaga mais compatível** (usando o tempo de experiência como critério de desempate);
+- Uma **lista de recomendação de estudo** ordenada pelas habilidades mais pedidas.
 
-1. Instale o Node.js em https://nodejs.org
-2. Clone o repositório: `git clone https://github.com/HenriquePedrosoTech/skillmatch-js.git`
-3. Entre na pasta: `cd skillmatch-js`
-4. Execute: `node skillmatch.js`
+## Como executar
 
-O programa mostra "Carregando vagas do servidor...", espera 2 segundos (servidor simulado) e imprime o relatório completo no console.
+Como o projeto utiliza **Módulos ES (`type="module"`)** e **`fetch`**, ele precisa ser aberto através de um servidor local (não funciona abrindo o `index.html` direto via `file://`).
 
-## Regra de cálculo da compatibilidade
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/HenriquePedrosoTech/skillmatch-js.git
+   ```
+2. Abra a pasta `skillmatch-js` no **VS Code**.
+3. Instale a extensão **Live Server** (caso ainda não tenha).
+4. Clique com o botão direito no arquivo `index.html` e escolha **"Open with Live Server"** (ou clique em **Go Live** no canto inferior direito).
+5. O navegador abrirá automaticamente a aplicação em `http://127.0.0.1:5500` (ou porta similar).
 
+## Estrutura do projeto
+
+```text
+skillmatch-js/
+├── index.html                    # Estrutura HTML semântica, acessível e com SEO
+├── README.md                     # Documentação do projeto
+└── assets/
+    ├── styles/
+    │   └── index.style.css       # Estilos externos, Flexbox e responsividade mobile-first
+    ├── scripts/
+    │   ├── main.js               # Ponto de entrada: eventos, validação e fluxo geral
+    │   ├── motor.js              # Regras de negócio: POO, compatibilidade, callback e closure
+    │   ├── ui.js                 # Manipulação do DOM: cards dinâmicos e estados da tela
+    │   └── dados.js              # Consumo do JSON com fetch e persistência no localStorage
+    ├── data/
+    │   └── vagas.json            # Catálogo de vagas carregado via fetch
+    └── img/
+        ├── logo.svg              # Logo do cabeçalho (imagem informativa com alt)
+        └── icone-estrela.svg     # Ícone decorativo (alt="")
 ```
-compatibilidade = (requisitos que o candidato tem ÷ total de requisitos da vaga) × 100
+
+## Regra de compatibilidade e prioridade de estudo
+
+```text
+compatibilidade = (habilidades que o candidato tem ÷ total de requisitos da vaga) × 100
 ```
-
-Exemplo: a Tech Floripa pede 5 requisitos e eu tenho 4, então 4 ÷ 5 × 100 = 80%.
-
-Escolhi essa regra porque é simples de entender e de explicar, e é aplicada da mesma forma em todas as vagas, o que deixa a comparação justa.
 
 | Percentual | Classificação |
-|---|---|
+| --- | --- |
 | 80% a 100% | Alta compatibilidade |
 | 50% a 79% | Média compatibilidade |
 | 0% a 49% | Baixa compatibilidade |
 
-O limite de 80% conta como Alta (uso `>=`), e a Tech Floripa cai exatamente nesse limite.
+- **Uso do tempo de experiência:** exibido no resumo do perfil e usado como critério de desempate no `reduce` quando duas vagas têm a mesma compatibilidade.
+- **Prioridade de estudo:** o sistema percorre as habilidades faltantes com `for...of`, conta em quantas vagas cada uma aparece e ordena da mais pedida para a menos pedida.
 
-## Critério de prioridade dos estudos
+## Tecnologias e conceitos aplicados (Módulo 01)
 
-Uma habilidade faltante é mais prioritária quanto **mais vagas a exigem**. O sistema conta quantas vagas pedem cada habilidade que me falta e mostra a lista da maior para a menor. Escolhi esse critério porque estudar o que aparece em mais vagas aumenta minhas chances em mais oportunidades.
-
-## Conceitos do Módulo 01 e onde foram aplicados
-
-| Conceito | Onde aparece |
-|---|---|
-| Tipos de dados (string, número, boolean, array, objeto) | `candidato`, `vagas`, `sucesso` |
-| `const` e `let` | `const` em quase tudo, `let` em `criarContador` |
-| Operadores lógicos e matemáticos | `calcularCompatibilidade`, `>=`, `!` |
-| `if-else` | `classificarCompatibilidade` |
-| Operador ternário | `reduce` da melhor vaga e plural de "vaga(s)" |
-| Laços `for` / `for...of` | `exibirResultados` e contagem das habilidades faltantes |
-| Funções e arrow functions | `classificarCompatibilidade`, métodos de array |
-| Métodos de array | `filter`, `map`, `reduce` |
-| Objetos e chaves/valores | `candidato`, `contagem` |
-| Classes, construtor, atributos, métodos | `Vaga` e `VagaRemota` |
-| Herança | `VagaRemota extends Vaga` (acrescenta `fusoHorario` e sobrescreve `resumo`) |
-| `this` | métodos da classe `Vaga` |
-| Callback | `exibirResultados(lista, formatar)` |
-| Closure | `criarContador` |
-| Promise e async/await | `buscarVagas` e `main` |
-
-## var, let e const
-
-- `var`: escopo de função, permite redeclarar e sofre *hoisting*. Por isso evitei usar.
-- `let`: escopo de bloco, o valor pode mudar.
-- `const`: escopo de bloco, não pode ser reatribuída. É a que mais uso.
-
-## Como a internet e o cliente-servidor funcionam
-
-Quando acesso um site ou uso um programa, o meu dispositivo (cliente) envia uma requisição pela internet. O servidor recebe, processa e devolve uma resposta. Essa troca segue protocolos como o HTTP.
-
-No projeto, `main` é o **cliente** que pede as vagas e `buscarVagas` é o **servidor simulado**: usa uma Promise com `setTimeout` de 2 segundos para imitar o atraso da rede, e `try/catch` trata a falha.
+| Conceito | Onde foi aplicado |
+| --- | --- |
+| HTML semântico, acessibilidade e SEO | `index.html` (`header`, `nav`, `main`, `section`, `article`, `footer`, um único `h1`, `label`/`for`, `alt` informativo e `alt=""` decorativo, `lang="pt-BR"`, `title` e `meta description`) |
+| CSS externo, Flexbox e Mobile-First | `assets/styles/index.style.css` (`box-sizing`, unidades relativas `rem`/`%`/`clamp()`, foco visível e `@media` para tablet e desktop, sem CSS Grid) |
+| DOM, eventos e validação | `ui.js` e `main.js` (`addEventListener`, `preventDefault`, `createElement`, `innerHTML`, `classList` e erro acessível com `role="alert"`) |
+| POO (classe, construtor, `this`, herança) | `motor.js`: classe `Vaga` e subclasse `VagaRemota extends Vaga` (adiciona `fusoHorario` e sobrescreve `resumo()`) |
+| Métodos de array e laços | `map`, `filter`, `reduce` e `for...of` em `motor.js`, `ui.js` e `main.js` |
+| Callback e closure | `analisarVagas(..., aoFinalizar)` (callback) e `criarContador()` (closure que conta as análises na sessão) |
+| `fetch` com 3 estados (`async/await`) | `dados.js` e `main.js`: `try/catch`, verificação de `resposta.ok` e tratamento de carregando, vazio e erro |
+| Persistência com `localStorage` | `dados.js`: `JSON.stringify`/`JSON.parse`, tratamento de `null` na primeira visita e sem armazenamento de dados sensíveis |
+| Módulos ES (`import`/`export`) | Divisão em `motor.js`, `dados.js`, `ui.js` e `main.js` com `<script type="module">` |
 
 ## Organização do projeto
 
 - **Kanban (Trello):** https://trello.com/b/AbYpRdWY/skillmatch-js
 
-**Branches:**
+### Branches utilizadas
 
-- `feat/dados`: candidato e lista de vagas
-- `feat/classes`: classes `Vaga` e `VagaRemota`, herança e `this`
-- `feat/calculo`: compatibilidade, classificação e habilidades faltantes
-- `melhor-vaga`: vaga mais compatível (`reduce`) e recomendação de estudo
-- `feat/async`: Promise, async/await, callback e closure
-- `docs/readme`: README
+- `main`: versão final estável do projeto
+- `develop`: branch de integração das funcionalidades da versão web
+- `feat/estrutura-html`: criação do `index.html` semântico e imagens SVG
+- `feat/estilos-responsivos`: criação do CSS mobile-first com Flexbox
+- `feat/dados-e-storage`: criação do `vagas.json` e do módulo `dados.js` (`fetch` + `localStorage`)
+- `feat/motor-web`: evolução do antigo `skillmatch.js` para o módulo `motor.js`
+- `feat/interface-dom`: criação de `ui.js` e `main.js` com validação e renderização dinâmica
+- `docs/readme-web`: atualização da documentação no `README.md`
 
-## Extensões do VS Code
+*(As branches anteriores do mini-projeto de console — `feat/dados`, `feat/classes`, `feat/calculo`, `melhor-vaga`, `feat/async` e `docs/readme` — também foram mantidas no histórico.)*
 
-- Prettier: formata o código automaticamente
-- Live Server: abre páginas HTML com recarregamento automático
+## Melhorias futuras
+
+- Adicionar filtro de vagas por modalidade (presencial, híbrido e remoto) e ordenação por salário ou compatibilidade.
+- Adicionar alternância entre tema claro e tema escuro salva no `localStorage`.
+- Integrar com uma API pública real de vagas e publicar a aplicação no GitHub Pages.
 
 ## Vídeo de apresentação
-(https://drive.google.com/file/d/1GhyMJyi7SlpYSZUjQSApM4d50uU1IxAL/view?usp=drive_link)
+
+*(Inserir aqui o link do vídeo no Google Drive após a gravação)*
