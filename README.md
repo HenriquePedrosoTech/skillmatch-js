@@ -89,6 +89,7 @@ compatibilidade = (habilidades que o candidato tem ÷ total de requisitos da vag
 - `feat/dados-e-storage`: criação do `vagas.json` e do módulo `dados.js` (`fetch` + `localStorage`)
 - `feat/motor-web`: evolução do antigo `skillmatch.js` para o módulo `motor.js`
 - `feat/interface-dom`: criação de `ui.js` e `main.js` com validação e renderização dinâmica
+- `feat/acessibilidade-seo`: favicon SVG, atalho de teclado (`skip-link`) e `aria-describedby` no formulário
 - `docs/readme-web`: atualização da documentação no `README.md`
 
 *(As branches anteriores do mini-projeto de console — `feat/dados`, `feat/classes`, `feat/calculo`, `melhor-vaga`, `feat/async` e `docs/readme` — também foram mantidas no histórico.)*
