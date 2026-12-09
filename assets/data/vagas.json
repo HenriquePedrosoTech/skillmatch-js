@@ -1,0 +1,45 @@
+[
+  {
+    "id": 1,
+    "empresa": "Tech Floripa",
+    "cargo": "Desenvolvedor Fullstack Jr",
+    "modalidade": "presencial",
+    "salario": 3500,
+    "requisitos": ["HTML", "CSS", "JavaScript", "Git", "React"]
+  },
+  {
+    "id": 2,
+    "empresa": "Web Solutions",
+    "cargo": "Desenvolvedor Fullstack Jr",
+    "modalidade": "remoto",
+    "fusoHorario": "UTC-3",
+    "salario": 4000,
+    "requisitos": ["HTML", "CSS", "JavaScript", "TypeScript", "Figma"]
+  },
+  {
+    "id": 3,
+    "empresa": "Hcode",
+    "cargo": "Desenvolvedor Fullstack Pleno",
+    "modalidade": "remoto",
+    "fusoHorario": "UTC-3",
+    "salario": 6500,
+    "requisitos": ["JavaScript", "TypeScript", "Next.js", "Jest", "Docker"]
+  },
+  {
+    "id": 4,
+    "empresa": "Norte Digital",
+    "cargo": "Desenvolvedor Front-End Jr",
+    "modalidade": "híbrido",
+    "salario": 3800,
+    "requisitos": ["HTML", "CSS", "JavaScript", "Tailwind", "Git"]
+  },
+  {
+    "id": 5,
+    "empresa": "Sul Cloud",
+    "cargo": "Desenvolvedor Back-End Jr",
+    "modalidade": "remoto",
+    "fusoHorario": "UTC-3",
+    "salario": 4500,
+    "requisitos": ["C#", ".NET", "MySQL", "Git", "Docker"]
+  }
+]
